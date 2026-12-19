@@ -182,3 +182,23 @@ document.addEventListener("DOMContentLoaded", () => {
   initNavbar();
   initScrollReveal();
 });
+/* ===================== PLAN SELECTION ===================== */
+function initPlanSelection() {
+  const planButtons = document.querySelectorAll(".plan-btn");
+  const goalSelect = document.getElementById("goalSelect");
+
+  planButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const plan = btn.dataset.plan;
+      if (goalSelect && plan) {
+        // Match the option that contains the plan text
+        for (let opt of goalSelect.options) {
+          if (opt.textContent.trim() === plan) {
+            goalSelect.value = opt.value;
+            break;
+          }
+        }
+      }
+    });
+  });
+}

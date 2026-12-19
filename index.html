@@ -138,7 +138,7 @@
           <li><i class="fa-solid fa-check"></i> Resume review</li>
           <li><i class="fa-solid fa-check"></i> Email support for 30 days</li>
         </ul>
-        <a href="#apply" class="btn btn-ghost">Get Started</a>
+        <a href="#apply" class="btn btn-ghost plan-btn" data-plan="AI Career Coaching — Starter ($75)">Get Started</a>
       </div>
       <div class="pricing-card featured reveal reveal-delay-1">
         <span class="pricing-tag">Most popular</span>
@@ -153,7 +153,7 @@
           <li><i class="fa-solid fa-check"></i> 2 mock interviews</li>
           <li><i class="fa-solid fa-check"></i> WhatsApp support 60 days</li>
         </ul>
-        <a href="#apply" class="btn btn-primary">Apply for Pro</a>
+        <a href="#apply" class="btn btn-primary plan-btn" data-plan="AI Career Coaching — Pro ($100)">Apply for Pro</a>
       </div>
       <div class="pricing-card reveal reveal-delay-2">
         <h3>Elite</h3>
@@ -167,7 +167,7 @@
           <li><i class="fa-solid fa-check"></i> Job referrals & intros</li>
           <li><i class="fa-solid fa-check"></i> Full support until hired</li>
         </ul>
-        <a href="#apply" class="btn btn-ghost">Apply for Elite</a>
+        <a href="#apply" class="btn btn-ghost plan-btn" data-plan="AI Career Coaching — Elite ($125)">Apply for Elite</a>
       </div>
     </div>
 
@@ -184,7 +184,7 @@
           <li><i class="fa-solid fa-check"></i> Basic SEO setup</li>
           <li><i class="fa-solid fa-check"></i> Delivered in 3–5 days</li>
         </ul>
-        <a href="#apply" class="btn btn-ghost">Start a Project</a>
+        <a href="#apply" class="btn btn-ghost plan-btn" data-plan="Website Design — Landing Page ($150)">Start a Project</a>
       </div>
       <div class="pricing-card featured reveal reveal-delay-1">
         <span class="pricing-tag">Most popular</span>
@@ -198,7 +198,7 @@
           <li><i class="fa-solid fa-check"></i> Contact form + WhatsApp</li>
           <li><i class="fa-solid fa-check"></i> Delivered in 1–2 weeks</li>
         </ul>
-        <a href="#apply" class="btn btn-primary">Start a Project</a>
+        <a href="#apply" class="btn btn-primary plan-btn" data-plan="Website Design — Business Website ($200)">Start a Project</a>
       </div>
       <div class="pricing-card reveal reveal-delay-2">
         <h3>E-commerce Store</h3>
@@ -210,7 +210,7 @@
           <li><i class="fa-solid fa-check"></i> Order management panel</li>
           <li><i class="fa-solid fa-check"></i> Delivered in 2–3 weeks</li>
         </ul>
-        <a href="#apply" class="btn btn-ghost">Start a Project</a>
+        <a href="#apply" class="btn btn-ghost plan-btn" data-plan="Website Design — E-commerce Store ($300)">Start a Project</a>
       </div>
     </div>
 
@@ -227,7 +227,7 @@
           <li><i class="fa-solid fa-check"></i> Build your first landing page</li>
           <li><i class="fa-solid fa-check"></i> WhatsApp support for 30 days</li>
         </ul>
-        <a href="#apply" class="btn btn-ghost">Start Learning</a>
+        <a href="#apply" class="btn btn-ghost plan-btn" data-plan="Learn Web Design — Beginner Lessons ($99)">Start Learning</a>
       </div>
       <div class="pricing-card featured reveal reveal-delay-1">
         <span class="pricing-tag">Most popular</span>
@@ -241,7 +241,7 @@
           <li><i class="fa-solid fa-check"></i> Build 2 real websites</li>
           <li><i class="fa-solid fa-check"></i> Deploy to a live domain</li>
         </ul>
-        <a href="#apply" class="btn btn-primary">Start Learning</a>
+        <a href="#apply" class="btn btn-primary plan-btn" data-plan="Learn Web Design — Pro Lessons ($150)">Start Learning</a>
       </div>
       <div class="pricing-card reveal reveal-delay-2">
         <h3>1-on-1 Mentorship</h3>
@@ -253,7 +253,7 @@
           <li><i class="fa-solid fa-check"></i> Career guidance for design</li>
           <li><i class="fa-solid fa-check"></i> Portfolio review</li>
         </ul>
-        <a href="#apply" class="btn btn-ghost">Start Learning</a>
+        <a href="#apply" class="btn btn-ghost plan-btn" data-plan="Learn Web Design — 1-on-1 Mentorship ($200)">Start Learning</a>
       </div>
     </div>
   </section>
@@ -348,11 +348,17 @@
         <input type="email" name="email" placeholder="Email address" required />
         <input type="tel" name="phone" placeholder="WhatsApp number" required />
       </div>
-      <select name="goal" required>
+      <select name="goal" id="goalSelect" required>
         <option value="">Which service are you interested in?</option>
-        <option>AI Career Coaching</option>
-        <option>Website Design</option>
-        <option>Learn Web Design</option>
+        <option>AI Career Coaching — Starter ($75)</option>
+        <option>AI Career Coaching — Pro ($100)</option>
+        <option>AI Career Coaching — Elite ($125)</option>
+        <option>Website Design — Landing Page ($150)</option>
+        <option>Website Design — Business Website ($200)</option>
+        <option>Website Design — E-commerce Store ($300)</option>
+        <option>Learn Web Design — Beginner Lessons ($99)</option>
+        <option>Learn Web Design — Pro Lessons ($150)</option>
+        <option>Learn Web Design — 1-on-1 Mentorship ($200)</option>
         <option>Not sure — need advice</option>
       </select>
       <textarea name="message" rows="4" placeholder="Tell me about your background and what you want to achieve..." required></textarea>
