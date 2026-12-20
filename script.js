@@ -10,7 +10,7 @@ const FAQS = [
   },
   {
     q: "Do you build websites for businesses?",
-    a: "Yes. I design and build landing pages, business websites, and e-commerce stores. Prices start from $149 for a landing page."
+    a: "Yes. I design and build landing pages, business websites, and e-commerce stores. Prices start from $150 for a landing page."
   },
   {
     q: "Can you teach me web design from scratch?",
@@ -18,13 +18,14 @@ const FAQS = [
   },
   {
     q: "How much does coaching cost?",
-    a: "AI coaching is $149 (Starter), $399 (Pro), or $899 (Elite). Website design starts at $149. Web design lessons start at $99. Payment plans are available."
+    a: "AI coaching is $75 (Starter), $100 (Pro), or $125 (Elite). Website design starts at $150. Web design lessons start at $99. Payment plans are available."
   },
   {
     q: "What roles do students land?",
     a: "Prompt Engineer, AI Automation Specialist, AI Operations, AI Content Strategist, Junior AI Developer, and AI Product roles."
   }
 ];
+
 /* ===================== RENDER FAQ ===================== */
 function renderFAQ() {
   const list = document.getElementById("faqList");
@@ -102,6 +103,47 @@ function initContactForm() {
   });
 }
 
+/* ===================== LEAD MAGNET FORM ===================== */
+function initLeadForm() {
+  const form = document.getElementById("leadForm");
+  const note = document.getElementById("leadNote");
+  if (!form) return;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn.innerHTML;
+    submitBtn.innerHTML = "Sending...";
+    submitBtn.disabled = true;
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" }
+      });
+
+      if (response.ok) {
+        note.style.color = "#4f8cff";
+        note.textContent = "✅ Sent! Check your inbox — the kit is on its way.";
+        form.reset();
+      } else {
+        note.style.color = "#ef4444";
+        note.textContent = "Oops! Something went wrong. Try again.";
+      }
+    } catch (error) {
+      note.style.color = "#ef4444";
+      note.textContent = "Network error. Please try again.";
+    } finally {
+      submitBtn.innerHTML = originalBtnText;
+      submitBtn.disabled = false;
+      setTimeout(() => { note.textContent = ""; }, 8000);
+    }
+  });
+}
+
 /* ===================== STATS COUNTER ===================== */
 function initStatsCounter() {
   const counters = document.querySelectorAll("[data-count]");
@@ -174,31 +216,34 @@ function initScrollReveal() {
   reveals.forEach((el) => observer.observe(el));
 }
 
-/* ===================== INIT ===================== */
-document.addEventListener("DOMContentLoaded", () => {
-  renderFAQ();
-  initContactForm();
-  initStatsCounter();
-  initNavbar();
-  initScrollReveal();
-});
 /* ===================== PLAN SELECTION ===================== */
 function initPlanSelection() {
   const planButtons = document.querySelectorAll(".plan-btn");
   const goalSelect = document.getElementById("goalSelect");
+  if (!planButtons.length || !goalSelect) return;
 
   planButtons.forEach(btn => {
     btn.addEventListener("click", () => {
       const plan = btn.dataset.plan;
-      if (goalSelect && plan) {
-        // Match the option that contains the plan text
-        for (let opt of goalSelect.options) {
-          if (opt.textContent.trim() === plan) {
-            goalSelect.value = opt.value;
-            break;
-          }
+      if (!plan) return;
+
+      for (let opt of goalSelect.options) {
+        if (opt.textContent.trim() === plan) {
+          goalSelect.value = opt.value;
+          break;
         }
       }
     });
   });
 }
+
+/* ===================== INIT ===================== */
+document.addEventListener("DOMContentLoaded", () => {
+  renderFAQ();
+  initContactForm();
+  initLeadForm();
+  initStatsCounter();
+  initNavbar();
+  initScrollReveal();
+  initPlanSelection();
+});

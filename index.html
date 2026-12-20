@@ -6,6 +6,14 @@
   <title>AI Career Lab — AI Coaching, Web Design & Teaching</title>
   <meta name="description" content="1-on-1 AI career coaching, professional website design services, and web design lessons — all in one place." />
 
+  <meta property="og:title" content="AI Career Lab — AI Coaching, Web Design & Teaching" />
+  <meta property="og:description" content="Land an AI job, build a website, or learn to design — all in one place." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1200&auto=format&fit=crop" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -24,8 +32,9 @@
         </a>
         <nav class="nav-links" id="navLinks">
           <a href="#services">Services</a>
+          <a href="#process">How it works</a>
           <a href="#pricing">Pricing</a>
-          <a href="#proof">Results</a>
+          <a href="#free-kit">Free Kit</a>
           <a href="#faq">FAQ</a>
         </nav>
         <a href="#apply" class="nav-cta">Book a Call</a>
@@ -46,7 +55,7 @@
       </p>
       <div class="hero-actions">
         <a href="#services" class="btn btn-primary">See Services</a>
-        <a href="#apply" class="btn btn-ghost">Apply Now</a>
+        <a href="#free-kit" class="btn btn-ghost">Get Free Starter Kit</a>
       </div>
       <div class="hero-stats">
         <div><strong data-count="120" data-suffix="+">0</strong><span>Students coached</span></div>
@@ -61,10 +70,10 @@
     <span>Worked with</span>
     <div class="trusted-logos">
       <span>Data Annotation</span>
-      <span>Micro Ai</span>
+      <span>Micro AI</span>
       <span>Prolific</span>
-      <span>Handshake Ai</span>
-      <span>Mrcor Ai</span>
+      <span>Handshake AI</span>
+      <span>Mrcor AI</span>
     </div>
   </div>
 
@@ -97,6 +106,66 @@
     </div>
   </section>
 
+  <!-- FREE STARTER KIT (LEAD MAGNET) -->
+  <section class="section section-alt" id="free-kit">
+    <div class="lead-magnet reveal">
+      <div class="lead-left">
+        <span class="eyebrow">Free Resource</span>
+        <h2>Get the <span class="accent">AI Job Starter Kit</span> — Free</h2>
+        <p>Everything you need to understand the AI job market and start applying with confidence. Delivered straight to your inbox.</p>
+        <ul class="lead-list">
+          <li><i class="fa-solid fa-file-lines"></i> 10 AI job boards that actually hire beginners</li>
+          <li><i class="fa-solid fa-file-lines"></i> 5 proven resume templates for AI roles</li>
+          <li><i class="fa-solid fa-file-lines"></i> 3 beginner-friendly AI portfolio projects</li>
+          <li><i class="fa-solid fa-file-lines"></i> A 7-day step-by-step application checklist</li>
+        </ul>
+      </div>
+      <div class="lead-right">
+        <div class="lead-box">
+          <h3>Send me the free kit</h3>
+          <p class="lead-sub">No spam. Unsubscribe anytime.</p>
+          <form id="leadForm" action="https://formspree.io/f/xyejdodr" method="POST">
+            <input type="email" name="email" placeholder="Enter your best email" required />
+            <input type="hidden" name="source" value="Free Starter Kit" />
+            <button type="submit" class="btn btn-primary">Get My Free Kit</button>
+            <p class="form-note" id="leadNote"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="process">
+    <div class="section-head reveal">
+      <span class="eyebrow">How It Works</span>
+      <h2>From application to results in 4 steps</h2>
+      <p>Simple, straightforward, no fluff.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-num">01</div>
+        <h3>Apply</h3>
+        <p>Fill the form below and tell me which service you need.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-1">
+        <div class="step-num">02</div>
+        <h3>Free Discovery Call</h3>
+        <p>15-minute chat on WhatsApp or video to see if we're a good fit.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-2">
+        <div class="step-num">03</div>
+        <h3>Plan & Payment</h3>
+        <p>Pick your plan, pay via M-Pesa or PayPal, and lock your start date.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">04</div>
+        <h3>Get to Work</h3>
+        <p>We start coaching, building your site, or teaching you — full support until done.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- COACH -->
   <section class="section section-alt" id="coach">
     <div class="coach-grid">
@@ -125,7 +194,6 @@
       <p>Transparent pricing. No hidden fees. Payment plans available.</p>
     </div>
 
-    <!-- COACHING PLANS -->
     <h3 class="pricing-group-title reveal">AI Career Coaching</h3>
     <div class="pricing-grid">
       <div class="pricing-card reveal">
@@ -171,7 +239,6 @@
       </div>
     </div>
 
-    <!-- WEBSITE DESIGN PLANS -->
     <h3 class="pricing-group-title reveal">Website Design</h3>
     <div class="pricing-grid">
       <div class="pricing-card reveal">
@@ -214,7 +281,6 @@
       </div>
     </div>
 
-    <!-- WEB DESIGN LESSONS -->
     <h3 class="pricing-group-title reveal">Learn Web Design</h3>
     <div class="pricing-grid">
       <div class="pricing-card reveal">
@@ -256,6 +322,8 @@
         <a href="#apply" class="btn btn-ghost plan-btn" data-plan="Learn Web Design — 1-on-1 Mentorship ($200)">Start Learning</a>
       </div>
     </div>
+
+    <p class="pricing-note reveal">💬 <strong>Not sure which plan?</strong> Book a free 15-min discovery call and I'll guide you. · M-Pesa & PayPal accepted</p>
   </section>
 
   <!-- PROOF -->
@@ -271,14 +339,16 @@
           <span class="proof-tag">AI Coaching</span>
           <h3>Hired in 4 weeks</h3>
           <p>Started with no tech experience — now working as a prompt engineer for a remote startup.</p>
+          <a href="#apply" class="proof-link">Start your path →</a>
         </div>
       </div>
       <div class="proof-card reveal reveal-delay-1">
         <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop" alt="Website">
         <div class="proof-info">
           <span class="proof-tag">Web Design</span>
-          <h3>Forex bot store</h3>
-          <p>Built a full e-commerce site with M-Pesa + PayPal checkout and live market charts.</p>
+          <h3>AlgoEdge Bot Store</h3>
+          <p>Full e-commerce site with M-Pesa + PayPal checkout and live market charts.</p>
+          <a href="#apply" class="proof-link">Start a project →</a>
         </div>
       </div>
       <div class="proof-card reveal reveal-delay-2">
@@ -287,6 +357,7 @@
           <span class="proof-tag">Web Design Lessons</span>
           <h3>Student's first site</h3>
           <p>In 3 lessons a complete beginner built and deployed their own landing page live.</p>
+          <a href="#apply" class="proof-link">Learn design →</a>
         </div>
       </div>
     </div>
@@ -401,7 +472,7 @@
         <div>
           <h4>Contact</h4>
           <a href="mailto:lilacflame47@gmail.com">lilacflame47@gmail.com</a>
-          <a href="https://wa.me/254791188746" target="_blank">WhatsApp</a>
+          <a href="https://wa.me/254791188746?text=Hi%20XTention%2C%20I%27m%20interested%20in%20your%20services" target="_blank">WhatsApp</a>
         </div>
       </div>
     </div>
@@ -410,8 +481,8 @@
     </div>
   </footer>
 
-  <!-- WHATSAPP -->
-  <a href="https://wa.me/254791188746" target="_blank" class="floating-whatsapp" aria-label="WhatsApp">
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/254791188746?text=Hi%20XTention%2C%20I%27m%20interested%20in%20your%20services.%20Can%20we%20talk%3F" target="_blank" class="floating-whatsapp" aria-label="WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
