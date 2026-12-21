@@ -10,7 +10,7 @@ const FAQS = [
   },
   {
     q: "Do you build websites for businesses?",
-    a: "Yes. I design and build landing pages, business websites, and e-commerce stores. Prices start from $150 for a landing page."
+    a: "Yes. I design and build landing pages, business websites, and e-commerce stores. Prices start from $100 for a landing page."
   },
   {
     q: "Can you teach me web design from scratch?",
@@ -18,11 +18,19 @@ const FAQS = [
   },
   {
     q: "How much does coaching cost?",
-    a: "AI coaching is $75 (Starter), $100 (Pro), or $125 (Elite). Website design starts at $150. Web design lessons start at $99. Payment plans are available."
+    a: "AI coaching is $35 (Starter), $45 (Pro), or $65 (Elite). Website design starts at $100 for a landing page, $150 for a business site, or $200 for e-commerce. Web design lessons start at $50. Pay via M-Pesa or PayPal."
   },
   {
     q: "What roles do students land?",
     a: "Prompt Engineer, AI Automation Specialist, AI Operations, AI Content Strategist, Junior AI Developer, and AI Product roles."
+  },
+  {
+    q: "How do I pay?",
+    a: "After you submit your order, I'll message you with payment details. You can pay via M-Pesa or PayPal."
+  },
+  {
+    q: "How soon can I start after ordering?",
+    a: "Usually within 1–2 days after payment is confirmed. Website projects start on the next available slot."
   }
 ];
 
@@ -62,7 +70,7 @@ function renderFAQ() {
   });
 }
 
-/* ===================== CONTACT FORM ===================== */
+/* ===================== ORDER FORM ===================== */
 function initContactForm() {
   const form = document.getElementById("contactForm");
   const note = document.getElementById("formNote");
@@ -86,7 +94,7 @@ function initContactForm() {
 
       if (response.ok) {
         note.style.color = "#4f8cff";
-        note.textContent = "Application received! I'll reply within 24 hours.";
+        note.textContent = "Order received! I'll reply within 24 hours with payment details.";
         form.reset();
       } else {
         note.style.color = "#ef4444";
@@ -141,6 +149,27 @@ function initLeadForm() {
       submitBtn.disabled = false;
       setTimeout(() => { note.textContent = ""; }, 8000);
     }
+  });
+}
+
+/* ===================== PLAN SELECTION ===================== */
+function initPlanSelection() {
+  const planButtons = document.querySelectorAll(".plan-btn");
+  const goalSelect = document.getElementById("goalSelect");
+  if (!planButtons.length || !goalSelect) return;
+
+  planButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const plan = btn.dataset.plan;
+      if (!plan) return;
+
+      for (let opt of goalSelect.options) {
+        if (opt.textContent.trim() === plan) {
+          goalSelect.value = opt.value;
+          break;
+        }
+      }
+    });
   });
 }
 
@@ -216,34 +245,13 @@ function initScrollReveal() {
   reveals.forEach((el) => observer.observe(el));
 }
 
-/* ===================== PLAN SELECTION ===================== */
-function initPlanSelection() {
-  const planButtons = document.querySelectorAll(".plan-btn");
-  const goalSelect = document.getElementById("goalSelect");
-  if (!planButtons.length || !goalSelect) return;
-
-  planButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const plan = btn.dataset.plan;
-      if (!plan) return;
-
-      for (let opt of goalSelect.options) {
-        if (opt.textContent.trim() === plan) {
-          goalSelect.value = opt.value;
-          break;
-        }
-      }
-    });
-  });
-}
-
 /* ===================== INIT ===================== */
 document.addEventListener("DOMContentLoaded", () => {
   renderFAQ();
   initContactForm();
   initLeadForm();
+  initPlanSelection();
   initStatsCounter();
   initNavbar();
   initScrollReveal();
-  initPlanSelection();
 });
