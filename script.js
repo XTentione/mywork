@@ -18,7 +18,7 @@ const FAQS = [
   },
   {
     q: "How much does coaching cost?",
-    a: "AI coaching is $35 (Starter), $45 (Pro), or $65 (Elite). Website design starts at $100 for a landing page, $150 for a business site, or $200 for e-commerce. Web design lessons start at $50. Pay via M-Pesa or PayPal."
+    a: "AI coaching is $35 (Starter), $45 (Pro), or $65 (Elite). Website design starts at $100 for a landing page, $150 for a business site, or $200 for e-commerce. Web design lessons start at $50."
   },
   {
     q: "What roles do students land?",
@@ -74,6 +74,7 @@ function renderFAQ() {
 function initContactForm() {
   const form = document.getElementById("contactForm");
   const note = document.getElementById("formNote");
+  const success = document.getElementById("orderSuccess");
   if (!form) return;
 
   form.addEventListener("submit", async (e) => {
@@ -93,9 +94,9 @@ function initContactForm() {
       });
 
       if (response.ok) {
-        note.style.color = "#4f8cff";
-        note.textContent = "Order received! I'll reply within 24 hours with payment details.";
         form.reset();
+        submitBtn.style.display = "none";
+        if (success) success.classList.add("show");
       } else {
         note.style.color = "#ef4444";
         note.textContent = "Oops! There was a problem submitting.";
@@ -106,48 +107,7 @@ function initContactForm() {
     } finally {
       submitBtn.innerHTML = originalBtnText;
       submitBtn.disabled = false;
-      setTimeout(() => { note.textContent = ""; }, 6000);
-    }
-  });
-}
-
-/* ===================== LEAD MAGNET FORM ===================== */
-function initLeadForm() {
-  const form = document.getElementById("leadForm");
-  const note = document.getElementById("leadNote");
-  if (!form) return;
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const formData = new FormData(form);
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const originalBtnText = submitBtn.innerHTML;
-    submitBtn.innerHTML = "Sending...";
-    submitBtn.disabled = true;
-
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        body: formData,
-        headers: { Accept: "application/json" }
-      });
-
-      if (response.ok) {
-        note.style.color = "#4f8cff";
-        note.textContent = "✅ Sent! Check your inbox — the kit is on its way.";
-        form.reset();
-      } else {
-        note.style.color = "#ef4444";
-        note.textContent = "Oops! Something went wrong. Try again.";
-      }
-    } catch (error) {
-      note.style.color = "#ef4444";
-      note.textContent = "Network error. Please try again.";
-    } finally {
-      submitBtn.innerHTML = originalBtnText;
-      submitBtn.disabled = false;
-      setTimeout(() => { note.textContent = ""; }, 8000);
+      if (note.textContent) setTimeout(() => { note.textContent = ""; }, 6000);
     }
   });
 }
@@ -156,6 +116,10 @@ function initLeadForm() {
 function initPlanSelection() {
   const planButtons = document.querySelectorAll(".plan-btn");
   const goalSelect = document.getElementById("goalSelect");
+  const form = document.getElementById("contactForm");
+  const success = document.getElementById("orderSuccess");
+  const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+
   if (!planButtons.length || !goalSelect) return;
 
   planButtons.forEach(btn => {
@@ -168,6 +132,12 @@ function initPlanSelection() {
           goalSelect.value = opt.value;
           break;
         }
+      }
+
+      // Reset success state if they're placing a new order
+      if (success && success.classList.contains("show")) {
+        success.classList.remove("show");
+        if (submitBtn) submitBtn.style.display = "";
       }
     });
   });
@@ -249,7 +219,6 @@ function initScrollReveal() {
 document.addEventListener("DOMContentLoaded", () => {
   renderFAQ();
   initContactForm();
-  initLeadForm();
   initPlanSelection();
   initStatsCounter();
   initNavbar();

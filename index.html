@@ -44,6 +44,12 @@
     </header>
   </div>
 
+  <!-- URGENCY BANNER -->
+  <div class="urgency-banner">
+    <i class="fa-solid fa-bolt"></i>
+    <span>Taking 4 new clients this week — order today to lock your spot</span>
+  </div>
+
   <!-- HERO -->
   <section class="hero" id="home">
     <div class="hero-inner">
@@ -63,6 +69,14 @@
       </div>
     </div>
   </section>
+
+  <!-- TRUST BADGES -->
+  <div class="trust-badges">
+    <div class="trust-badge"><i class="fa-solid fa-shield-halved"></i> Secure payment (M-Pesa · PayPal)</div>
+    <div class="trust-badge"><i class="fa-solid fa-clock"></i> Reply within 24 hours</div>
+    <div class="trust-badge"><i class="fa-solid fa-user-check"></i> 1-on-1 personal service</div>
+    <div class="trust-badge"><i class="fa-solid fa-star"></i> 4.9★ average rating</div>
+  </div>
 
   <!-- TRUSTED STRIP -->
   <div class="trusted-strip">
@@ -105,8 +119,38 @@
     </div>
   </section>
 
+  <!-- WHY CHOOSE US -->
+  <section class="section section-alt" id="why">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why AI Career Lab</span>
+      <h2>Real work, real support, real results</h2>
+    </div>
+    <div class="grid-4">
+      <div class="why-card reveal">
+        <i class="fa-solid fa-bullseye"></i>
+        <h3>Focused 1-on-1</h3>
+        <p>You get direct access to me — no team, no handoffs, no fluff.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <i class="fa-solid fa-briefcase"></i>
+        <h3>Real projects</h3>
+        <p>You don't just learn — you build things that get you hired or make your business stand out.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <i class="fa-solid fa-message"></i>
+        <h3>Fast replies</h3>
+        <p>WhatsApp support — typically within a few hours during working days.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <i class="fa-solid fa-circle-check"></i>
+        <h3>Post-order support</h3>
+        <p>After delivery, you get follow-up support to make sure everything works.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- HOW IT WORKS -->
-  <section class="section section-alt" id="process">
+  <section class="section" id="process">
     <div class="section-head reveal">
       <span class="eyebrow">How It Works</span>
       <h2>Order and get started in 3 steps</h2>
@@ -132,7 +176,7 @@
   </section>
 
   <!-- COACH -->
-  <section class="section" id="coach">
+  <section class="section section-alt" id="coach">
     <div class="coach-grid">
       <div class="coach-image reveal">
         <img src="https://pbs.twimg.com/profile_images/2121701841666723840/OlShwtAq.jpg" alt="Founder">
@@ -152,7 +196,7 @@
   </section>
 
   <!-- PRICING -->
-  <section class="section section-alt" id="pricing">
+  <section class="section" id="pricing">
     <div class="section-head reveal">
       <span class="eyebrow">Pricing</span>
       <h2>Plans for every service</h2>
@@ -292,7 +336,7 @@
   </section>
 
   <!-- PROOF -->
-  <section class="section" id="proof">
+  <section class="section section-alt" id="proof">
     <div class="section-head reveal">
       <span class="eyebrow">Real results</span>
       <h2>Work I've delivered</h2>
@@ -329,7 +373,7 @@
   </section>
 
   <!-- REVIEWS -->
-  <section class="section section-alt" id="reviews">
+  <section class="section" id="reviews">
     <div class="section-head reveal">
       <span class="eyebrow">Reviews</span>
       <h2>What clients & students say</h2>
@@ -363,7 +407,7 @@
   </section>
 
   <!-- FAQ -->
-  <section class="section" id="faq">
+  <section class="section section-alt" id="faq">
     <div class="section-head reveal">
       <span class="eyebrow">Questions</span>
       <h2>Frequently asked</h2>
@@ -372,7 +416,7 @@
   </section>
 
   <!-- APPLY / ORDER -->
-  <section class="section section-alt" id="apply">
+  <section class="section" id="apply">
     <div class="section-head reveal">
       <span class="eyebrow">Place Your Order</span>
       <h2>Order a service</h2>
@@ -398,6 +442,11 @@
       </select>
       <textarea name="message" rows="4" placeholder="Tell me about your background and what you want to achieve..." required></textarea>
       <button type="submit" class="btn btn-primary">Submit Order</button>
+      <div class="order-success" id="orderSuccess" style="display: none;">
+        <i class="fa-solid fa-circle-check"></i>
+        <h3>Order received!</h3>
+        <p>I'll message you on WhatsApp and email within 24 hours with payment details and your start date.</p>
+      </div>
       <p class="form-note" id="formNote"></p>
     </form>
 
@@ -448,6 +497,11 @@
   <!-- FLOATING WHATSAPP -->
   <a href="https://wa.me/254791188746?text=Hi%20XTention%2C%20I%27m%20interested%20in%20your%20services.%20Can%20we%20talk%3F" target="_blank" class="floating-whatsapp" aria-label="WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- FLOATING MOBILE CTA -->
+  <a href="#apply" class="floating-cta">
+    <i class="fa-solid fa-bolt"></i> Order Now
   </a>
 
   <script src="script.js"></script>
